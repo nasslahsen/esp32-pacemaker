@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "author": "Oumayma Nasslahsen, Frédy-Guélor Mve Oyono",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 16,
+      "left": -148,
+      "attrs": {},
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 126,
+      "left": -148,
+      "attrs": {},
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rA",
+      "top": -1,
+      "left": 170,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledA",
+      "top": -30,
+      "left": 232,
+      "attrs": {
+        "color": "red"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rV",
+      "top": 44,
+      "left": 170,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledV",
+      "top": 15,
+      "left": 232,
+      "attrs": {
+        "color": "red"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rN",
+      "top": 89,
+      "left": 170,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledN",
+      "top": 60,
+      "left": 232,
+      "attrs": {
+        "color": "green"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn",
+      "top": 107,
+      "left": 150,
+      "attrs": {
+        "color": "blue"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pot1:SIG",
+      "esp:D34",
+      "green",
+      []
+    ],
+    [
+      "pot2:SIG",
+      "esp:D35",
+      "green",
+      [
+        "h34",
+        "v-100"
+      ]
+    ],
+    [
+      "pot1:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "h6",
+        "v-38",
+        "h-167",
+        "v240",
+        "h351",
+        "v-86"
+      ]
+    ],
+    [
+      "pot2:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "h6",
+        "v-38",
+        "h-167",
+        "v130",
+        "h351",
+        "v-86"
+      ]
+    ],
+    [
+      "pot1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h6",
+        "v37",
+        "h-152",
+        "v135",
+        "h205",
+        "v-86"
+      ]
+    ],
+    [
+      "pot2:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h6",
+        "v37",
+        "h-152",
+        "v25",
+        "h205",
+        "v-86"
+      ]
+    ],
+    [
+      "esp:D21",
+      "rA:1",
+      "orange",
+      [
+        "h20",
+        "v-58"
+      ]
+    ],
+    [
+      "esp:D19",
+      "rV:1",
+      "orange",
+      [
+        "h30",
+        "v-22"
+      ]
+    ],
+    [
+      "esp:D18",
+      "rN:1",
+      "orange",
+      [
+        "h40",
+        "v13"
+      ]
+    ],
+    [
+      "rA:2",
+      "ledA:A",
+      "orange",
+      []
+    ],
+    [
+      "ledA:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v-20",
+        "h90",
+        "v250",
+        "h-209",
+        "v-76"
+      ]
+    ],
+    [
+      "rV:2",
+      "ledV:A",
+      "orange",
+      []
+    ],
+    [
+      "ledV:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v-20",
+        "h90",
+        "v205",
+        "h-209",
+        "v-76"
+      ]
+    ],
+    [
+      "rN:2",
+      "ledN:A",
+      "orange",
+      []
+    ],
+    [
+      "ledN:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v-20",
+        "h90",
+        "v160",
+        "h-209",
+        "v-76"
+      ]
+    ],
+    [
+      "esp:D4",
+      "btn:1.l",
+      "blue",
+      []
+    ],
+    [
+      "btn:2.r",
+      "esp:GND.1",
+      "black",
+      [
+        "h108",
+        "v82",
+        "h-209",
+        "v-76"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

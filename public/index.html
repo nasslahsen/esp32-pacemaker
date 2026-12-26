@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP32 Pacemaker, by Oumayma Nasslahsen</title>
+<meta name="description" content="A working model of a pacemaker on an ESP32. It listens to the heart and paces only when a beat is missing. Try it in your browser.">
+<meta name="theme-color" content="#d91f3f">
+<meta property="og:title" content="ESP32 Pacemaker">
+<meta property="og:description" content="It listens to the heart and paces only when a beat is missing. Try it in your browser.">
+<meta property="og:image" content="https://pacemaker.oumayma.workers.dev/assets/social.png">
+<meta property="og:url" content="https://pacemaker.oumayma.workers.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#hero"><img src="assets/logo.svg" width="34" height="34" alt="">Pacemaker</a>
+ <a href="#paces">What it does</a><a href="#how">How it works</a><a href="#tests">Tests</a><a href="https://github.com/nasslahsen/esp32-pacemaker">Code</a>
+ <a class="btn" href="monitor/">Open the monitor</a>
+</div></nav>
+
+<main class="wrap">
+<header class="panel" id="hero">
+ <div class="in">
+  <h1>It paces only when the heart doesn’t.</h1>
+  <div class="go"><a class="btn white" href="monitor/">Open the live monitor</a><a class="btn line" href="https://wokwi.com/projects/483018657131666433">Run it on Wokwi</a></div>
+ </div>
+ <img class="board" src="assets/img/esp32-devkit-v1.svg" alt="ESP32 board">
+ <canvas id="ecg" role="img" aria-label="Live ECG. White is the heart, yellow lines are pulses from the pacemaker."></canvas>
+</header>
+<div id="pick" role="group" aria-label="Pick a heart">
+ <button data-h="healthy">Healthy heart</button><button data-h="missed">Missed beats</button><button data-h="slow">Slow heart</button><button data-h="silent">Silent heart</button>
+</div>
+<p id="say" aria-live="polite"></p>
+
+<section class="panel" id="waits"><div class="in"><h2>Heart beating?<br>It stays quiet.</h2></div><svg class="trace" data-trace="healthy" data-own="#d91f3f" viewBox="0 0 1280 400"></svg></section>
+<section class="panel" id="paces"><div class="in"><h2>Beat missing?<br>It steps in.</h2></div><svg class="trace" data-trace="missed" data-own="#fff" viewBox="0 0 1280 400"></svg></section>
+<section class="panel" id="chambers"><div class="in"><h2>Two chambers.<br>Three modes.</h2></div><svg id="rig" viewBox="0 0 1280 690" role="img" aria-label="The dual-chamber build: two knobs play the atrium and the ventricle, the ESP32 decides, two red LEDs show the pulses and a green one the heart’s own beats"></svg></section>
+<section class="panel" id="safe"><div class="in"><h2>If it freezes,<br>it restarts.</h2>
+ <div class="cols"><div><b>1 s</b>A watchdog restarts the board when the code stops.</div><div><b>3.3 V</b>Battery almost empty: settings lock, safe mode at 60 bpm.</div><div><b>300?</b>Refused. Every setting has limits, checked on the board.</div></div></div></section>
+<section class="panel" id="live"><div class="in"><h2>Watch every beat, live.</h2><img class="shot" src="assets/img/monitor.webp" width="2472" height="1178" alt="The live monitor: ECG, heart rate, time between beats, share of paced beats and battery" loading="lazy"></div></section>
+
+<h2 class="head" id="how">How it works</h2>
+<ol class="flow">
+ <li><b>Play a heart</b>The board plays a real ECG shape, at any speed, with or without missing beats.<i>DAC, GPIO 25</i></li>
+ <li><b>Listen</b>A wire brings the signal back in. It is read 500 times a second.<i>ADC, GPIO 34</i></li>
+ <li><b>Decide</b>A beat resets the timer. One second without a beat means it is time to pace.<i>FreeRTOS task</i></li>
+ <li><b>Pace</b>A pulse of exactly 1 ms, ended by the timer. Then it ignores its own echo for 250 ms.<i>GPIO 23</i></li>
+</ol>
+<p class="more">The board sends everything to the monitor over Wi-Fi, USB or the internet (MQTT), and keeps a history on <a href="https://thingspeak.mathworks.com/channels/3518706">ThingSpeak</a>. On the real board, nobody can change the pacing over the internet.</p>
+
+<h2 class="head" id="tests">Tests</h2>
+<table class="tests">
+ <tr><td>Sensing, pacing and pulse width</td><td>13 of 13 checks pass, with the pacing code running on a PC</td></tr>
+ <tr><td>AAI, VVI and DDD modes</td><td>Behave as expected on a simulated ESP32</td></tr>
+ <tr><td>Watchdog</td><td>Restarts 0.8 to 1.0 s after a freeze</td></tr>
+ <tr><td>Settings sent over the internet</td><td>Applied and confirmed in 0.5 to 1 s</td></tr>
+ <tr><td>On a physical board</td><td>Not measured yet: signal chain, pulse on an oscilloscope, power use</td></tr>
+</table>
+
+<div class="team end" id="team">
+ <section>
+ <h2 class="head">Made by</h2>
+ <ul class="people">
+  <li><img src="assets/people/oumayma-nasslahsen.svg" alt="" width="96" height="96"><div><b>Oumayma Nasslahsen</b><span>Biomedical engineering student</span></div></li>
+  <li><img src="assets/people/fredy-guelor-mve-oyono.svg" alt="" width="96" height="96"><div><b>Frédy-Guélor Mve Oyono</b><span>Biomedical engineering student</span></div></li>
+ </ul>
+ </section>
+ <section>
+ <h2 class="head">Supervised by</h2>
+ <ul class="people">
+  <li><img src="assets/people/atman-jbari.svg" alt="" width="96" height="96"><div><b>Atman Jbari</b><span>Embedded Systems course, 2026</span></div></li>
+ </ul>
+ </section>
+</div>
+<p class="note">This is a teaching model, not a medical device.</p>
+</main>
+<script src="assets/simulator.js"></script>
+<script src="assets/traces.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>

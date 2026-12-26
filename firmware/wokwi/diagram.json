@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "Oumayma Nasslahsen, Frédy-Guélor Mve Oyono",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledR", "top": -110, "left": 190, "attrs": { "color": "red", "label": "stimulation" } },
+    { "type": "wokwi-led", "id": "ledV", "top": -110, "left": 250, "attrs": { "color": "green", "label": "QRS" } },
+    { "type": "wokwi-led", "id": "ledJ", "top": -110, "left": 310, "attrs": { "color": "yellow", "label": "alarme" } },
+    { "type": "wokwi-resistor", "id": "rR", "top": -20, "left": 180, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rV", "top": -20, "left": 240, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rJ", "top": -20, "left": 300, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-potentiometer", "id": "potRythme", "top": 200, "left": -190, "attrs": { "label": "rythme coeur" } },
+    { "type": "wokwi-potentiometer", "id": "potBatt", "top": 200, "left": -90, "attrs": { "label": "batterie (apres pont)" } },
+    { "type": "wokwi-logic-analyzer", "id": "logic", "top": 220, "left": 200, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:D19", "ledR:A", "red", [] ],
+    [ "esp:D18", "ledV:A", "green", [] ],
+    [ "esp:D21", "ledJ:A", "gold", [] ],
+    [ "ledR:C", "rR:1", "black", [] ],
+    [ "ledV:C", "rV:1", "black", [] ],
+    [ "ledJ:C", "rJ:1", "black", [] ],
+    [ "rR:2", "esp:GND.1", "black", [] ],
+    [ "rV:2", "esp:GND.1", "black", [] ],
+    [ "rJ:2", "esp:GND.1", "black", [] ],
+    [ "esp:D25", "esp:D34", "blue", [] ],
+    [ "potRythme:SIG", "esp:VP", "violet", [] ],
+    [ "potRythme:VCC", "esp:3V3", "red", [] ],
+    [ "potRythme:GND", "esp:GND.2", "black", [] ],
+    [ "potBatt:SIG", "esp:VN", "orange", [] ],
+    [ "potBatt:VCC", "esp:3V3", "red", [] ],
+    [ "potBatt:GND", "esp:GND.2", "black", [] ],
+    [ "logic:D0", "esp:D23", "magenta", [] ],
+    [ "logic:D1", "esp:D18", "green", [] ],
+    [ "logic:D2", "esp:D19", "red", [] ],
+    [ "logic:GND", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

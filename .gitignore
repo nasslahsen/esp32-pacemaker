@@ -1,0 +1,5 @@
+secrets.h
+__pycache__/
+*.pyc
+firmware/demo/index.html
+firmware/test_pc/build/
