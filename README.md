@@ -23,8 +23,6 @@ A working model on an ESP32, with a live web monitor.
 
 </div>
 
-<!-- WHY: two or three sentences from Oumayma go here. Why this project? -->
-
 <a href="https://pacemaker.oumayma.workers.dev"><img src="docs/images/demo.webp" width="100%" alt="The live monitor: a heart that misses beats, a silent one, a racing one that sets off the alarm, a healthy one, then the dual-chamber mode"></a>
 
 A pacemaker reads the heart's signal all the time and only sends a small pulse when a beat is missing. This
