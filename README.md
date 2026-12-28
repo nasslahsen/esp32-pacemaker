@@ -36,8 +36,8 @@ project does that with a simulated heart, and the web page shows the signal and 
 <img src="docs/images/timer.webp" width="100%" alt="An ECG drawn live next to a one-second timer. Each beat starts the timer again. When one second passes without a beat, the pacemaker sends a pulse">
 
 The ESP32 reads the heart's signal 500 times a second, and every beat starts a timer again. After one second
-without a beat, it sends a 1 ms pulse. Then it ignores the signal for 250 ms, so the
-same beat is never counted twice.
+without a beat, it sends a 1 ms pulse. Then it ignores the signal for 250 ms, so the same beat is never
+counted twice.
 
 If the code ever freezes, a watchdog restarts the board.
 
@@ -81,7 +81,7 @@ The simulated heart and the pacemaker run on the same ESP32, linked by one wire.
 | Connections | Wi-Fi, USB, MQTT, ThingSpeak |
 | Simulation | [Wokwi](https://wokwi.com/projects/483018657131666433), an online ESP32 simulator |
 | Website | HTML, CSS and JavaScript without a framework, hosted on Cloudflare |
-| Tests | Python and g++ for the firmware, Node.js for the simulation |
+| Tests | Python and g++ for the firmware, Node.js for the simulation, GitHub Actions |
 
 ## Is it correct?
 
@@ -129,6 +129,8 @@ npx serve public                            # opens the website
 | `firmware/test_pc/` | Automated tests |
 | `public/` | The website |
 | `docs/` | Pins, pacing rules and messages |
+
+The code comments are in French.
 
 ## Credits
 
