@@ -57,6 +57,7 @@ button,input,select{font:inherit}
 .lr .val i{font-style:normal;font-size:13px;color:var(--gris);width:30px}
 .lr input[type=number]{width:96px;text-align:right;padding:7px 10px}
 .lr select{width:134px;padding:7px 10px}
+#rAuto select{width:190px}
 .lr .val i:empty{display:none}
 .lr output{box-sizing:border-box;width:96px;text-align:right;padding:7px 10px;font-weight:500;color:var(--gris)}
 .lr input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--prim)}
@@ -363,7 +364,8 @@ code{border:0}
    <p class="aide" id="modeTxt">--</p>
    <form id="f"><input type="hidden" name="mode">
    <label class="lr"><span class="nom">Pacing rate</span><span class="val"><input name="freq" type="number" min="30" max="120"><i>bpm</i></span></label>
-   <label class="lr"><span class="nom">Sensing threshold</span><span class="val"><input name="seuil" type="number" min="0" max="4095"><i>ADC</i></span></label>
+   <label class="lr" id="rAuto" hidden><span class="nom">Sensing</span><span class="val"><select name="seuil_auto" disabled><option value="1">Adapts to each beat</option><option value="0">Fixed threshold</option></select></span></label>
+   <label class="lr" id="rSeuil"><span class="nom">Sensing threshold</span><span class="val"><input name="seuil" type="number" min="0" max="4095"><i>ADC</i></span></label>
    <label class="lr" id="rAv"><span class="nom">AV delay</span><span class="val"><input name="av" type="number" min="50" max="300"><i>ms</i></span></label>
    <label class="lr cache" id="rRefr"><span class="nom">Refractory period</span><span class="val"><input name="refr" type="number" min="150" max="500"><i>ms</i></span></label>
    <label class="lr cache" id="rFmax"><span class="nom">Tachycardia alarm</span><span class="val"><input name="fmax" type="number" min="100" max="200"><i>bpm</i></span></label>
@@ -620,6 +622,9 @@ function recevoirEtat(e){
  $('bandeau').innerHTML=h||'<span class="al ok">No alarm</span>';
  if(!rempli){
   for(const n of ['mode','freq','seuil','refr','fmax','av'])if(e[n]!==undefined)$('f').elements[n].value=e[n];
+  const auto=$('f').elements.seuil_auto,adapte=e.seuil_auto!==undefined;
+  auto.disabled=$('rAuto').hidden=!adapte;if(adapte)auto.value=e.seuil_auto;
+  auto.onchange=()=>$('rSeuil').hidden=adapte&&auto.value=='1';auto.onchange();
   if(!NOUV(e)){for(const n of ['coeur','mode_coeur','capture'])$('g').elements[n].value=e[n];
    $('g').elements['batterie'].value=e.batt_mV;}
   rempli=true;

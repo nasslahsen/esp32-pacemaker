@@ -9,6 +9,7 @@
 #include <Preferences.h>
 #include <esp_task_wdt.h>
 #include "page_web.h"
+#include "detection.h"
 
 // ---- Affectation des broches ----
 #define PIN_DAC_ECG    25
@@ -51,6 +52,7 @@ struct Parametres {
   uint8_t  modePM;
   uint16_t freqStim;
   uint16_t seuil;
+  bool     seuilAuto;
   uint16_t refractaire;
   uint16_t freqMax;
   uint8_t  modeCoeur;
@@ -60,10 +62,10 @@ struct Parametres {
   bool     battADC;
   uint16_t battSim_mV;
 };
-const Parametres PARAM_DEFAUT = { PM_VVI, 60, 2500, 250, 120, C_NORMAL, 75, true, false, false, 3900 };
+const Parametres PARAM_DEFAUT = { PM_VVI, 60, 2500, true, 250, 120, C_NORMAL, 75, true, false, false, 3900 };
 Parametres P = PARAM_DEFAUT;
 Preferences nvs;
-const uint32_t NVS_VERSION = 3;
+const uint32_t NVS_VERSION = 4;
 
 // ---- Variables partagées avec l'interruption ----
 hw_timer_t *timer = NULL;
@@ -197,7 +199,7 @@ void delivrerStimulation() {
 // ---- Acquisition, détection et algorithme VVI ----
 void tacheAcquisition(void *) {
   esp_task_wdt_add(NULL);
-  int precedent = 0;
+  Detecteur detecteur;
   uint32_t debutPlat = 0, debutSat = 0;
   int minFen = 4095, maxFen = 0; uint32_t debutFen = 0;
   uint32_t rrHist[4] = {0}; int nRR = 0, iRR = 0;
@@ -218,12 +220,14 @@ void tacheAcquisition(void *) {
 
     uint32_t depuisEvt = t - E.dernierEvt;
     uint32_t intervalleEchap = 60000UL / P.freqStim;
-    // pas de détection pendant la période réfractaire (onde T, post-potentiel)
-    bool horsRefractaire = depuisEvt >= P.refractaire;
+
+    // au changement de réglage, l'amplitude des battements est apprise de nouveau
+    if (detecteur.automatique != P.seuilAuto) { detecteur.automatique = P.seuilAuto; detecteur.recommencer(x); }
+    detecteur.seuilFixe = P.seuil;
 
     if (P.modePM == PM_VVI || P.modePM == PM_OOO) {
-      // QRS détecté au franchissement montant du seuil : la stimulation est inhibée
-      if (horsRefractaire && precedent < P.seuil && x >= P.seuil) {
+      // QRS détecté hors de la période réfractaire (onde T, post-potentiel) : la stimulation est inhibée
+      if (detecteur.echantillon(x, depuisEvt, P.refractaire)) {
         evt = 'S';
         portENTER_CRITICAL(&etatMux);
         E.dernierQRS = t;
@@ -235,6 +239,8 @@ void tacheAcquisition(void *) {
         digitalWrite(PIN_LED_DETECT, HIGH);
         ledDetectJusqua = t + 60;
       }
+    } else {
+      detecteur.recommencer(x);
     }
 
     // aucun événement depuis l'intervalle d'échappement : stimuler
@@ -292,7 +298,6 @@ void tacheAcquisition(void *) {
     // tampon circulaire lu par la liaison série et le serveur web
     tampon[p % TAILLE_TAMPON] = { t, (uint16_t)x, evt };
     posEcriture = p + 1;
-    precedent = x;
   }
 }
 
@@ -365,6 +370,9 @@ const char *reglerParametre(const String &nom, const String &val) {
   } else if (nom == "seuil") {
     if (v < 1500 || v > 4000) return "sensing threshold must be 1500 to 4000";
     P.seuil = v;
+  } else if (nom == "seuil_auto") {
+    if (v != 0 && v != 1) return "adaptive threshold must be 0 or 1";
+    P.seuilAuto = v;
   } else if (nom == "refr") {
     if (v < 250 || v > 500) return "refractory period must be 250 to 500 ms";
     if (v >= 60000L / P.freqStim) return "refractory period must be shorter than the escape interval";
@@ -416,8 +424,8 @@ bool commandeReseau(const String &nom, const String &val);
 String jsonReseau();
 
 void afficherEtat() {
-  Serial.printf("# mode=%s freq=%u bpm seuil=%u refr=%u ms fmax=%u | coeur=%s %u bpm capture=%d\n",
-    NOM_MODE_PM[P.modePM], P.freqStim, P.seuil, P.refractaire, P.freqMax,
+  Serial.printf("# mode=%s freq=%u bpm seuil=%u auto=%d refr=%u ms fmax=%u | coeur=%s %u bpm capture=%d\n",
+    NOM_MODE_PM[P.modePM], P.freqStim, P.seuil, P.seuilAuto, P.refractaire, P.freqMax,
     NOM_MODE_COEUR[P.modeCoeur], P.freqCoeur, P.capture);
   Serial.printf("# FC=%.1f bpm RR=%lu ms detectes=%lu stimules=%lu batterie=%u mV anomalies=0x%02lX\n",
     E.bpm, (unsigned long)E.rr, (unsigned long)E.nbDetectes, (unsigned long)E.nbStimules,
@@ -425,7 +433,7 @@ void afficherEtat() {
 }
 
 void aide() {
-  Serial.println(F("# Commandes : mode VVI|VOO|OOO, freq <bpm>, seuil <0-4095>, refr <ms>, fmax <bpm>"));
+  Serial.println(F("# Commandes : mode VVI|VOO|OOO, freq <bpm>, seuil <1500-4000>, seuil_auto 0|1, refr <ms>, fmax <bpm>"));
   Serial.println(F("#   coeur <bpm>, mode_coeur normal|bloc|asystolie|debranche, capture 0|1, pot 0|1"));
   Serial.println(F("#   batterie <mV>, batt_adc 0|1, traces 0|1, json 0|1, etat, sauver, defaut, bloquer, aide"));
   Serial.println(F("#   reseau : wifi_nom <reseau>, wifi_mdp <mot de passe>, ts_cle <cle ThingSpeak>, id <nom>, lat <deg>, lon <deg>, reseau"));
@@ -475,11 +483,11 @@ String jsonEtat() {
   uint32_t t = maintenant();
   uint32_t total = E.nbDetectes + E.nbStimules;
   snprintf(b, sizeof(b),
-    "{\"t_ms\":%lu,\"mode\":\"%s\",\"freq\":%u,\"seuil\":%u,\"refr\":%u,\"fmax\":%u,"
+    "{\"t_ms\":%lu,\"mode\":\"%s\",\"freq\":%u,\"seuil\":%u,\"seuil_auto\":%d,\"refr\":%u,\"fmax\":%u,"
     "\"coeur\":%u,\"mode_coeur\":\"%s\",\"capture\":%d,\"bpm\":%.1f,\"rr\":%lu,"
     "\"detectes\":%lu,\"stimules\":%lu,\"pct_stim\":%.1f,\"dernier\":\"%c\",\"depuis_evt\":%lu,"
     "\"batt_mV\":%u,\"niveau_batt\":%u,\"anomalies\":%lu,\"retards\":%lu,\"demarrage\":\"%s\"",
-    (unsigned long)t, NOM_MODE_PM[P.modePM], P.freqStim, P.seuil, P.refractaire, P.freqMax,
+    (unsigned long)t, NOM_MODE_PM[P.modePM], P.freqStim, P.seuil, P.seuilAuto, P.refractaire, P.freqMax,
     P.freqCoeur, NOM_MODE_COEUR[P.modeCoeur], P.capture, E.bpm, (unsigned long)E.rr,
     (unsigned long)E.nbDetectes, (unsigned long)E.nbStimules,
     total ? 100.0f * E.nbStimules / total : 0.0f,

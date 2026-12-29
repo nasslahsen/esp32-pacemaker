@@ -63,8 +63,31 @@ for nom, reglage in CAS.items():
 ecg, _ = coeur(duree=30, amplitude=lambda i: 0, bruit=25)
 verifier("coeur silencieux avec du bruit", compter(["auto"], ecg, np.array([]))[1] == 0, "aucune fausse detection")
 
+# Le programme complet, sur un patient aux petits battements puis sur un coeur silencieux
+import os, tempfile
+EXE = ICI / "pacemaker.exe"
+r = subprocess.run(["g++", "-std=c++17", "-O2", "-w", "-I.", "-Ifaux", "-x", "c++", '-DSKETCH="../pacemaker/pacemaker.ino"',
+                    "harnais.cpp", "-o", str(EXE)], cwd=ICI, capture_output=True, text=True)
+if r.returncode:
+    sys.exit(r.stderr)
+
+
+def stimulations(ecg, *commandes):
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "ecg").write_bytes(ecg)
+        s = subprocess.run([str(EXE), "20000", "0:traces 1", *commandes], env={**os.environ, "ECG": str(Path(d, "ecg"))},
+                           capture_output=True, text=True, check=True).stdout
+    return sum(l.endswith(",P") and int(l.split(",")[0]) > 2000 for l in s.splitlines())
+
+
+ecg, _ = coeur(amplitude=lambda i: 0.2, bruit=10)
+a, f = stimulations(ecg), stimulations(ecg, "0:seuil_auto 0")
+verifier("carte, petits battements a 75 bpm", a == 0 and f > 10, f"adaptatif {a} stimulations inutiles ; fixe {f}")
+ecg, _ = coeur(amplitude=lambda i: 0, bruit=25)
+a = stimulations(ecg)
+verifier("carte, coeur silencieux avec du bruit", a == 18, f"{a} stimulations en 18 s a 60 bpm")
+
 # Lecture des fichiers WFDB : un enregistrement écrit ici puis relu
-import tempfile
 with tempfile.TemporaryDirectory() as d:
     v = np.array([1, -1, 2047, -2048, 1024, 900])
     u = v & 4095

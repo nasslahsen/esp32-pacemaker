@@ -41,6 +41,27 @@ counted twice.
 
 If the code ever freezes, a watchdog restarts the board.
 
+## Sensing real patients
+
+<img src="docs/images/sensing.webp" width="100%" alt="Eight seconds of a real ECG, twice. The fixed threshold sits just above the beats and finds 0 of 10. The adaptive one finds 10 of 10">
+
+These are eight seconds from a real patient. A fixed threshold works on the simulated heart, whose beats are all
+the same height, but it misses smaller ones, and then the pacemaker paces a heart that doesn't need it. So the
+threshold now follows each patient: it measures how steep the usual beat is, starts at 60% of that after each
+beat, and falls to 20% while it waits for the next one.
+
+Both were scored on the [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/), where
+cardiologists marked every beat. The settings were chosen on 22 recordings, and these results are from 22 others.
+
+| Threshold | Real beats found | Detections that are real beats |
+|:--|:--|:--|
+| Fixed, as before | 59.8% | 99.2% |
+| Fixed, best setting | 89.4% | 91.9% |
+| **Adaptive** | **99.9%** | **99.5%** |
+
+That is 61 beats missed and 187 false detections in 41,515 beats, most of the false ones in a single noisy
+recording. [See how it was measured, and its limits](docs/how-it-works.md#sensing).
+
 ## Four simulated hearts
 
 <img src="docs/images/hearts.webp" width="100%" alt="Six seconds of four hearts. The healthy one gets no pulse, the one that misses beats gets two, the slow and the silent ones get six each">
@@ -87,7 +108,8 @@ The simulated heart and the pacemaker run on the same ESP32, linked by one wire.
 
 | Tested | On | Result |
 |:--|:--|:--|
-| Sensing, pacing and pulse width | Computer | 13 of 13 checks pass |
+| Sensing, pacing and pulse width | The full firmware, on a computer | 29 of 29 checks pass |
+| Finding beats | 22 real ECG recordings, on a computer | 99.9% found |
 | AAI, VVI and DDD | Simulated ESP32 | Behave as expected |
 | Restart after a freeze | Simulated ESP32 | 0.8 to 1.0 s |
 | Settings sent over the internet | Simulated ESP32 | Applied in 0.5 to 1 s |
@@ -111,6 +133,8 @@ With an ESP32, Arduino IDE 2, the ESP32 core 3.x and the PubSubClient library:
 
 ```bash
 python firmware/test_pc/lancer_tests.py     # the pacing code, needs g++
+python firmware/test_pc/test_detection.py   # the adaptive threshold, needs g++ and NumPy
+python firmware/test_pc/ecg_reels.py mitdb  # the results on real ECGs, with the database in mitdb/
 node firmware/test_pc/test_simulator.js     # the simulation used on the website
 python firmware/demo/construire_demo.py     # rebuilds the monitor page
 npx serve public                            # opens the website

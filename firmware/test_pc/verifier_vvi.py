@@ -1,9 +1,13 @@
-"""Scénarios de test de l'étape 3 (VVI) exécutés sur PC avec le harnais."""
+"""Scénarios de test du mode VVI exécutés sur PC avec le harnais.
+
+Usage : python verifier_vvi.py <programme> [commande à envoyer au démarrage ...]
+"""
 import subprocess, sys
 EXE = sys.argv[1] if len(sys.argv) > 1 else "./etape3_vvi.exe"
+REGLAGES = [f"0:{c}" for c in sys.argv[2:]]
 
 def lancer(duree, *cmds):
-    out = subprocess.run([EXE, str(duree), "0:traces 1", *cmds], capture_output=True, text=True).stdout
+    out = subprocess.run([EXE, str(duree), "0:traces 1", *REGLAGES, *cmds], capture_output=True, text=True).stdout
     ev = [(int(l.split(",")[0]), l.strip()[-1]) for l in out.splitlines() if l.strip()[-2:] in (",S", ",P")]
     return out, ev
 

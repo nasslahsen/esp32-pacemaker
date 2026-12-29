@@ -7,13 +7,13 @@ const int DET_PENTE   = 10;   // pente mesurée sur 20 ms (10 échantillons à 5
 const int DET_LISSAGE = 16;   // puis lissée sur 32 ms
 
 struct Detecteur {
-  // réglages
+  // réglages (ceux du seuil adaptatif sont choisis par test_pc/ecg_reels.py sur de vrais ECG)
   bool     automatique = false;
   int      seuilFixe   = 2500;  // ADC, pour le seuil fixe
-  int      plancher    = 60;    // pente la plus faible acceptée (ADC par 20 ms) : au-dessous, c'est du bruit
+  int      plancher    = 100;   // pente la plus faible acceptée (ADC par 20 ms) : au-dessous, c'est du bruit
   int      hautPct     = 60;    // seuil juste après la période réfractaire, en % du pic habituel
-  int      basPct      = 30;    // seuil atteint après DESCENTE_MS sans battement
-  uint32_t descenteMs  = 800;
+  int      basPct      = 20;    // seuil atteint après descenteMs sans battement
+  uint32_t descenteMs  = 500;
 
   // état
   int      x1 = 0;
@@ -33,6 +33,12 @@ struct Detecteur {
                                  : (seuil = seuilFixe, hors && x1 < seuilFixe && x >= seuilFixe);
     x1 = x;
     return battement;
+  }
+
+  // Oublie le signal passé, avant de reprendre l'écoute.
+  void recommencer(int x) {
+    for (int k = 0; k < DET_LISSAGE; k++) pentes[k] = 0;
+    n = 0; somme = 0; pente = 0; picHabituel = 0; mesurePic = false; x1 = x;
   }
 
  private:

@@ -20,6 +20,24 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      # Compiles the real firmware with g++ and runs it against simulated hearts.
+      - run: pip install numpy
+      # Compiles the step-by-step sketches and the full firmware with g++, and runs them against simulated hearts.
       - run: python firmware/test_pc/lancer_tests.py
+      - run: python firmware/test_pc/test_detection.py
       - run: node firmware/test_pc/test_simulator.js
+
+  board:
+    name: Firmware for the ESP32
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: esp32:esp32:esp32
+          platforms: |
+            - name: esp32:esp32
+              source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          libraries: |
+            - name: PubSubClient
+          sketch-paths: |
+            - firmware/pacemaker

@@ -1,0 +1,629 @@
+{
+ "fixe, reglage actuel": {
+  "reglage": [
+   "fixe",
+   2500
+  ],
+  "groupe1": {
+   "battements": 42463,
+   "trouves": 20444,
+   "manques": 22019,
+   "en_trop": 150,
+   "sensibilite": 48.15,
+   "valeur_predictive": 99.27
+  },
+  "groupe2": {
+   "battements": 41515,
+   "trouves": 24838,
+   "manques": 16677,
+   "en_trop": 202,
+   "sensibilite": 59.83,
+   "valeur_predictive": 99.19
+  },
+  "stimules": {
+   "battements": 7307,
+   "trouves": 3705,
+   "manques": 3602,
+   "en_trop": 720,
+   "sensibilite": 50.7,
+   "valeur_predictive": 83.73
+  },
+  "par_patient": {
+   "100": {
+    "battements": 1902,
+    "trouves": 439,
+    "manques": 1463,
+    "en_trop": 0,
+    "sensibilite": 23.08,
+    "valeur_predictive": 100.0
+   },
+   "103": {
+    "battements": 1729,
+    "trouves": 1714,
+    "manques": 15,
+    "en_trop": 0,
+    "sensibilite": 99.13,
+    "valeur_predictive": 100.0
+   },
+   "105": {
+    "battements": 2155,
+    "trouves": 1825,
+    "manques": 330,
+    "en_trop": 45,
+    "sensibilite": 84.69,
+    "valeur_predictive": 97.59
+   },
+   "111": {
+    "battements": 1776,
+    "trouves": 58,
+    "manques": 1718,
+    "en_trop": 2,
+    "sensibilite": 3.27,
+    "valeur_predictive": 96.67
+   },
+   "113": {
+    "battements": 1506,
+    "trouves": 1505,
+    "manques": 1,
+    "en_trop": 18,
+    "sensibilite": 99.93,
+    "valeur_predictive": 98.82
+   },
+   "117": {
+    "battements": 1284,
+    "trouves": 0,
+    "manques": 1284,
+    "en_trop": 0,
+    "sensibilite": 0.0,
+    "valeur_predictive": 0.0
+   },
+   "121": {
+    "battements": 1560,
+    "trouves": 4,
+    "manques": 1556,
+    "en_trop": 0,
+    "sensibilite": 0.26,
+    "valeur_predictive": 100.0
+   },
+   "123": {
+    "battements": 1269,
+    "trouves": 961,
+    "manques": 308,
+    "en_trop": 0,
+    "sensibilite": 75.73,
+    "valeur_predictive": 100.0
+   },
+   "200": {
+    "battements": 2168,
+    "trouves": 319,
+    "manques": 1849,
+    "en_trop": 7,
+    "sensibilite": 14.71,
+    "valeur_predictive": 97.85
+   },
+   "202": {
+    "battements": 1871,
+    "trouves": 1674,
+    "manques": 197,
+    "en_trop": 1,
+    "sensibilite": 89.47,
+    "valeur_predictive": 99.94
+   },
+   "210": {
+    "battements": 2204,
+    "trouves": 411,
+    "manques": 1793,
+    "en_trop": 2,
+    "sensibilite": 18.65,
+    "valeur_predictive": 99.52
+   },
+   "212": {
+    "battements": 2285,
+    "trouves": 1878,
+    "manques": 407,
+    "en_trop": 0,
+    "sensibilite": 82.19,
+    "valeur_predictive": 100.0
+   },
+   "213": {
+    "battements": 2700,
+    "trouves": 2689,
+    "manques": 11,
+    "en_trop": 14,
+    "sensibilite": 99.59,
+    "valeur_predictive": 99.48
+   },
+   "214": {
+    "battements": 1879,
+    "trouves": 1842,
+    "manques": 37,
+    "en_trop": 79,
+    "sensibilite": 98.03,
+    "valeur_predictive": 95.89
+   },
+   "219": {
+    "battements": 1773,
+    "trouves": 1732,
+    "manques": 41,
+    "en_trop": 2,
+    "sensibilite": 97.69,
+    "valeur_predictive": 99.88
+   },
+   "221": {
+    "battements": 2020,
+    "trouves": 1876,
+    "manques": 144,
+    "en_trop": 1,
+    "sensibilite": 92.87,
+    "valeur_predictive": 99.95
+   },
+   "222": {
+    "battements": 2116,
+    "trouves": 88,
+    "manques": 2028,
+    "en_trop": 0,
+    "sensibilite": 4.16,
+    "valeur_predictive": 100.0
+   },
+   "228": {
+    "battements": 1703,
+    "trouves": 256,
+    "manques": 1447,
+    "en_trop": 9,
+    "sensibilite": 15.03,
+    "valeur_predictive": 96.6
+   },
+   "231": {
+    "battements": 1278,
+    "trouves": 1277,
+    "manques": 1,
+    "en_trop": 0,
+    "sensibilite": 99.92,
+    "valeur_predictive": 100.0
+   },
+   "232": {
+    "battements": 1485,
+    "trouves": 3,
+    "manques": 1482,
+    "en_trop": 0,
+    "sensibilite": 0.2,
+    "valeur_predictive": 100.0
+   },
+   "233": {
+    "battements": 2561,
+    "trouves": 2053,
+    "manques": 508,
+    "en_trop": 20,
+    "sensibilite": 80.16,
+    "valeur_predictive": 99.04
+   },
+   "234": {
+    "battements": 2291,
+    "trouves": 2234,
+    "manques": 57,
+    "en_trop": 2,
+    "sensibilite": 97.51,
+    "valeur_predictive": 99.91
+   }
+  }
+ },
+ "fixe, meilleur reglage": {
+  "reglage": [
+   "fixe",
+   2200
+  ],
+  "groupe1": {
+   "battements": 42463,
+   "trouves": 35567,
+   "manques": 6896,
+   "en_trop": 1493,
+   "sensibilite": 83.76,
+   "valeur_predictive": 95.97
+  },
+  "groupe2": {
+   "battements": 41515,
+   "trouves": 37117,
+   "manques": 4398,
+   "en_trop": 3282,
+   "sensibilite": 89.41,
+   "valeur_predictive": 91.88
+  },
+  "stimules": {
+   "battements": 7307,
+   "trouves": 7240,
+   "manques": 67,
+   "en_trop": 2319,
+   "sensibilite": 99.08,
+   "valeur_predictive": 75.74
+  },
+  "par_patient": {
+   "100": {
+    "battements": 1902,
+    "trouves": 1901,
+    "manques": 1,
+    "en_trop": 1,
+    "sensibilite": 99.95,
+    "valeur_predictive": 99.95
+   },
+   "103": {
+    "battements": 1729,
+    "trouves": 1722,
+    "manques": 7,
+    "en_trop": 21,
+    "sensibilite": 99.6,
+    "valeur_predictive": 98.8
+   },
+   "105": {
+    "battements": 2155,
+    "trouves": 2059,
+    "manques": 96,
+    "en_trop": 145,
+    "sensibilite": 95.55,
+    "valeur_predictive": 93.42
+   },
+   "111": {
+    "battements": 1776,
+    "trouves": 1451,
+    "manques": 325,
+    "en_trop": 122,
+    "sensibilite": 81.7,
+    "valeur_predictive": 92.24
+   },
+   "113": {
+    "battements": 1506,
+    "trouves": 1502,
+    "manques": 4,
+    "en_trop": 1430,
+    "sensibilite": 99.73,
+    "valeur_predictive": 51.23
+   },
+   "117": {
+    "battements": 1284,
+    "trouves": 9,
+    "manques": 1275,
+    "en_trop": 3,
+    "sensibilite": 0.7,
+    "valeur_predictive": 75.0
+   },
+   "121": {
+    "battements": 1560,
+    "trouves": 72,
+    "manques": 1488,
+    "en_trop": 10,
+    "sensibilite": 4.62,
+    "valeur_predictive": 87.8
+   },
+   "123": {
+    "battements": 1269,
+    "trouves": 1269,
+    "manques": 0,
+    "en_trop": 0,
+    "sensibilite": 100.0,
+    "valeur_predictive": 100.0
+   },
+   "200": {
+    "battements": 2168,
+    "trouves": 1980,
+    "manques": 188,
+    "en_trop": 198,
+    "sensibilite": 91.33,
+    "valeur_predictive": 90.91
+   },
+   "202": {
+    "battements": 1871,
+    "trouves": 1845,
+    "manques": 26,
+    "en_trop": 43,
+    "sensibilite": 98.61,
+    "valeur_predictive": 97.72
+   },
+   "210": {
+    "battements": 2204,
+    "trouves": 2025,
+    "manques": 179,
+    "en_trop": 30,
+    "sensibilite": 91.88,
+    "valeur_predictive": 98.54
+   },
+   "212": {
+    "battements": 2285,
+    "trouves": 2272,
+    "manques": 13,
+    "en_trop": 168,
+    "sensibilite": 99.43,
+    "valeur_predictive": 93.11
+   },
+   "213": {
+    "battements": 2700,
+    "trouves": 2620,
+    "manques": 80,
+    "en_trop": 534,
+    "sensibilite": 97.04,
+    "valeur_predictive": 83.07
+   },
+   "214": {
+    "battements": 1879,
+    "trouves": 1873,
+    "manques": 6,
+    "en_trop": 45,
+    "sensibilite": 99.68,
+    "valeur_predictive": 97.65
+   },
+   "219": {
+    "battements": 1773,
+    "trouves": 1742,
+    "manques": 31,
+    "en_trop": 64,
+    "sensibilite": 98.25,
+    "valeur_predictive": 96.46
+   },
+   "221": {
+    "battements": 2020,
+    "trouves": 2010,
+    "manques": 10,
+    "en_trop": 10,
+    "sensibilite": 99.5,
+    "valeur_predictive": 99.5
+   },
+   "222": {
+    "battements": 2116,
+    "trouves": 1760,
+    "manques": 356,
+    "en_trop": 3,
+    "sensibilite": 83.18,
+    "valeur_predictive": 99.83
+   },
+   "228": {
+    "battements": 1703,
+    "trouves": 1584,
+    "manques": 119,
+    "en_trop": 105,
+    "sensibilite": 93.01,
+    "valeur_predictive": 93.78
+   },
+   "231": {
+    "battements": 1278,
+    "trouves": 1277,
+    "manques": 1,
+    "en_trop": 243,
+    "sensibilite": 99.92,
+    "valeur_predictive": 84.01
+   },
+   "232": {
+    "battements": 1485,
+    "trouves": 1391,
+    "manques": 94,
+    "en_trop": 19,
+    "sensibilite": 93.67,
+    "valeur_predictive": 98.65
+   },
+   "233": {
+    "battements": 2561,
+    "trouves": 2486,
+    "manques": 75,
+    "en_trop": 69,
+    "sensibilite": 97.07,
+    "valeur_predictive": 97.3
+   },
+   "234": {
+    "battements": 2291,
+    "trouves": 2267,
+    "manques": 24,
+    "en_trop": 19,
+    "sensibilite": 98.95,
+    "valeur_predictive": 99.17
+   }
+  }
+ },
+ "adaptatif": {
+  "reglage": [
+   "auto",
+   100,
+   60,
+   20,
+   500
+  ],
+  "groupe1": {
+   "battements": 42463,
+   "trouves": 42273,
+   "manques": 190,
+   "en_trop": 97,
+   "sensibilite": 99.55,
+   "valeur_predictive": 99.77
+  },
+  "groupe2": {
+   "battements": 41515,
+   "trouves": 41454,
+   "manques": 61,
+   "en_trop": 187,
+   "sensibilite": 99.85,
+   "valeur_predictive": 99.55
+  },
+  "stimules": {
+   "battements": 7307,
+   "trouves": 7301,
+   "manques": 6,
+   "en_trop": 36,
+   "sensibilite": 99.92,
+   "valeur_predictive": 99.51
+  },
+  "par_patient": {
+   "100": {
+    "battements": 1902,
+    "trouves": 1902,
+    "manques": 0,
+    "en_trop": 0,
+    "sensibilite": 100.0,
+    "valeur_predictive": 100.0
+   },
+   "103": {
+    "battements": 1729,
+    "trouves": 1729,
+    "manques": 0,
+    "en_trop": 0,
+    "sensibilite": 100.0,
+    "valeur_predictive": 100.0
+   },
+   "105": {
+    "battements": 2155,
+    "trouves": 2134,
+    "manques": 21,
+    "en_trop": 120,
+    "sensibilite": 99.03,
+    "valeur_predictive": 94.68
+   },
+   "111": {
+    "battements": 1776,
+    "trouves": 1775,
+    "manques": 1,
+    "en_trop": 0,
+    "sensibilite": 99.94,
+    "valeur_predictive": 100.0
+   },
+   "113": {
+    "battements": 1506,
+    "trouves": 1506,
+    "manques": 0,
+    "en_trop": 0,
+    "sensibilite": 100.0,
+    "valeur_predictive": 100.0
+   },
+   "117": {
+    "battements": 1284,
+    "trouves": 1284,
+    "manques": 0,
+    "en_trop": 1,
+    "sensibilite": 100.0,
+    "valeur_predictive": 99.92
+   },
+   "121": {
+    "battements": 1560,
+    "trouves": 1558,
+    "manques": 2,
+    "en_trop": 1,
+    "sensibilite": 99.87,
+    "valeur_predictive": 99.94
+   },
+   "123": {
+    "battements": 1269,
+    "trouves": 1269,
+    "manques": 0,
+    "en_trop": 1,
+    "sensibilite": 100.0,
+    "valeur_predictive": 99.92
+   },
+   "200": {
+    "battements": 2168,
+    "trouves": 2161,
+    "manques": 7,
+    "en_trop": 16,
+    "sensibilite": 99.68,
+    "valeur_predictive": 99.27
+   },
+   "202": {
+    "battements": 1871,
+    "trouves": 1867,
+    "manques": 4,
+    "en_trop": 1,
+    "sensibilite": 99.79,
+    "valeur_predictive": 99.95
+   },
+   "210": {
+    "battements": 2204,
+    "trouves": 2193,
+    "manques": 11,
+    "en_trop": 3,
+    "sensibilite": 99.5,
+    "valeur_predictive": 99.86
+   },
+   "212": {
+    "battements": 2285,
+    "trouves": 2285,
+    "manques": 0,
+    "en_trop": 0,
+    "sensibilite": 100.0,
+    "valeur_predictive": 100.0
+   },
+   "213": {
+    "battements": 2700,
+    "trouves": 2699,
+    "manques": 1,
+    "en_trop": 0,
+    "sensibilite": 99.96,
+    "valeur_predictive": 100.0
+   },
+   "214": {
+    "battements": 1879,
+    "trouves": 1879,
+    "manques": 0,
+    "en_trop": 0,
+    "sensibilite": 100.0,
+    "valeur_predictive": 100.0
+   },
+   "219": {
+    "battements": 1773,
+    "trouves": 1773,
+    "manques": 0,
+    "en_trop": 0,
+    "sensibilite": 100.0,
+    "valeur_predictive": 100.0
+   },
+   "221": {
+    "battements": 2020,
+    "trouves": 2017,
+    "manques": 3,
+    "en_trop": 0,
+    "sensibilite": 99.85,
+    "valeur_predictive": 100.0
+   },
+   "222": {
+    "battements": 2116,
+    "trouves": 2115,
+    "manques": 1,
+    "en_trop": 1,
+    "sensibilite": 99.95,
+    "valeur_predictive": 99.95
+   },
+   "228": {
+    "battements": 1703,
+    "trouves": 1696,
+    "manques": 7,
+    "en_trop": 40,
+    "sensibilite": 99.59,
+    "valeur_predictive": 97.7
+   },
+   "231": {
+    "battements": 1278,
+    "trouves": 1278,
+    "manques": 0,
+    "en_trop": 0,
+    "sensibilite": 100.0,
+    "valeur_predictive": 100.0
+   },
+   "232": {
+    "battements": 1485,
+    "trouves": 1484,
+    "manques": 1,
+    "en_trop": 2,
+    "sensibilite": 99.93,
+    "valeur_predictive": 99.87
+   },
+   "233": {
+    "battements": 2561,
+    "trouves": 2560,
+    "manques": 1,
+    "en_trop": 1,
+    "sensibilite": 99.96,
+    "valeur_predictive": 99.96
+   },
+   "234": {
+    "battements": 2291,
+    "trouves": 2290,
+    "manques": 1,
+    "en_trop": 0,
+    "sensibilite": 99.96,
+    "valeur_predictive": 100.0
+   }
+  }
+ }
+}
