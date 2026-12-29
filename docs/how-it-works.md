@@ -42,7 +42,7 @@ The [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/) (M
 
 - The first lead of each recording, with ±5 mV over the 4096 levels of the ADC.
 - A beat is found if the detection is within 150 ms of the mark. The first 5 minutes and ventricular flutter are left out, as in the ANSI/AAMI EC57 standard.
-- Both thresholds were tuned on the same 22 recordings, and scored on 22 others ([de Chazal et al., 2004](https://doi.org/10.1109/TBME.2004.827359)). The 4 patients who already had a pacemaker are scored apart.
+- Both thresholds were tuned on the same 22 recordings, and scored on 22 others ([de Chazal et al., 2004](https://pubmed.ncbi.nlm.nih.gov/15248536/)). The 4 patients who already had a pacemaker are scored apart.
 
 | Recordings | Threshold | Beats | Missed | False | Sensitivity | Positive predictive value |
 |---|---|---|---|---|---|---|
