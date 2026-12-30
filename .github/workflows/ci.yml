@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Pacing code and simulator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: pip install numpy
+      # Compiles the step-by-step sketches and the full firmware with g++, and runs them against simulated hearts.
+      - run: python firmware/tests/run_tests.py
+      - run: python firmware/tests/test_detection.py
+      - run: node firmware/tests/test_simulator.js
+
+  board:
+    name: Firmware for the ESP32
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: esp32:esp32:esp32
+          platforms: |
+            - name: esp32:esp32
+              source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          libraries: |
+            - name: PubSubClient
+          sketch-paths: |
+            - firmware/pacemaker

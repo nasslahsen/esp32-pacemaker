@@ -1,0 +1,629 @@
+{
+ "fixed, as before": {
+  "settings": [
+   "fixed",
+   2500
+  ],
+  "group1": {
+   "beats": 42463,
+   "found": 20444,
+   "missed": 22019,
+   "false": 150,
+   "sensitivity": 48.15,
+   "positive_predictive_value": 99.27
+  },
+  "group2": {
+   "beats": 41515,
+   "found": 24838,
+   "missed": 16677,
+   "false": 202,
+   "sensitivity": 59.83,
+   "positive_predictive_value": 99.19
+  },
+  "paced_patients": {
+   "beats": 7307,
+   "found": 3705,
+   "missed": 3602,
+   "false": 720,
+   "sensitivity": 50.7,
+   "positive_predictive_value": 83.73
+  },
+  "per_patient": {
+   "100": {
+    "beats": 1902,
+    "found": 439,
+    "missed": 1463,
+    "false": 0,
+    "sensitivity": 23.08,
+    "positive_predictive_value": 100.0
+   },
+   "103": {
+    "beats": 1729,
+    "found": 1714,
+    "missed": 15,
+    "false": 0,
+    "sensitivity": 99.13,
+    "positive_predictive_value": 100.0
+   },
+   "105": {
+    "beats": 2155,
+    "found": 1825,
+    "missed": 330,
+    "false": 45,
+    "sensitivity": 84.69,
+    "positive_predictive_value": 97.59
+   },
+   "111": {
+    "beats": 1776,
+    "found": 58,
+    "missed": 1718,
+    "false": 2,
+    "sensitivity": 3.27,
+    "positive_predictive_value": 96.67
+   },
+   "113": {
+    "beats": 1506,
+    "found": 1505,
+    "missed": 1,
+    "false": 18,
+    "sensitivity": 99.93,
+    "positive_predictive_value": 98.82
+   },
+   "117": {
+    "beats": 1284,
+    "found": 0,
+    "missed": 1284,
+    "false": 0,
+    "sensitivity": 0.0,
+    "positive_predictive_value": 0.0
+   },
+   "121": {
+    "beats": 1560,
+    "found": 4,
+    "missed": 1556,
+    "false": 0,
+    "sensitivity": 0.26,
+    "positive_predictive_value": 100.0
+   },
+   "123": {
+    "beats": 1269,
+    "found": 961,
+    "missed": 308,
+    "false": 0,
+    "sensitivity": 75.73,
+    "positive_predictive_value": 100.0
+   },
+   "200": {
+    "beats": 2168,
+    "found": 319,
+    "missed": 1849,
+    "false": 7,
+    "sensitivity": 14.71,
+    "positive_predictive_value": 97.85
+   },
+   "202": {
+    "beats": 1871,
+    "found": 1674,
+    "missed": 197,
+    "false": 1,
+    "sensitivity": 89.47,
+    "positive_predictive_value": 99.94
+   },
+   "210": {
+    "beats": 2204,
+    "found": 411,
+    "missed": 1793,
+    "false": 2,
+    "sensitivity": 18.65,
+    "positive_predictive_value": 99.52
+   },
+   "212": {
+    "beats": 2285,
+    "found": 1878,
+    "missed": 407,
+    "false": 0,
+    "sensitivity": 82.19,
+    "positive_predictive_value": 100.0
+   },
+   "213": {
+    "beats": 2700,
+    "found": 2689,
+    "missed": 11,
+    "false": 14,
+    "sensitivity": 99.59,
+    "positive_predictive_value": 99.48
+   },
+   "214": {
+    "beats": 1879,
+    "found": 1842,
+    "missed": 37,
+    "false": 79,
+    "sensitivity": 98.03,
+    "positive_predictive_value": 95.89
+   },
+   "219": {
+    "beats": 1773,
+    "found": 1732,
+    "missed": 41,
+    "false": 2,
+    "sensitivity": 97.69,
+    "positive_predictive_value": 99.88
+   },
+   "221": {
+    "beats": 2020,
+    "found": 1876,
+    "missed": 144,
+    "false": 1,
+    "sensitivity": 92.87,
+    "positive_predictive_value": 99.95
+   },
+   "222": {
+    "beats": 2116,
+    "found": 88,
+    "missed": 2028,
+    "false": 0,
+    "sensitivity": 4.16,
+    "positive_predictive_value": 100.0
+   },
+   "228": {
+    "beats": 1703,
+    "found": 256,
+    "missed": 1447,
+    "false": 9,
+    "sensitivity": 15.03,
+    "positive_predictive_value": 96.6
+   },
+   "231": {
+    "beats": 1278,
+    "found": 1277,
+    "missed": 1,
+    "false": 0,
+    "sensitivity": 99.92,
+    "positive_predictive_value": 100.0
+   },
+   "232": {
+    "beats": 1485,
+    "found": 3,
+    "missed": 1482,
+    "false": 0,
+    "sensitivity": 0.2,
+    "positive_predictive_value": 100.0
+   },
+   "233": {
+    "beats": 2561,
+    "found": 2053,
+    "missed": 508,
+    "false": 20,
+    "sensitivity": 80.16,
+    "positive_predictive_value": 99.04
+   },
+   "234": {
+    "beats": 2291,
+    "found": 2234,
+    "missed": 57,
+    "false": 2,
+    "sensitivity": 97.51,
+    "positive_predictive_value": 99.91
+   }
+  }
+ },
+ "fixed, best setting": {
+  "settings": [
+   "fixed",
+   2200
+  ],
+  "group1": {
+   "beats": 42463,
+   "found": 35567,
+   "missed": 6896,
+   "false": 1493,
+   "sensitivity": 83.76,
+   "positive_predictive_value": 95.97
+  },
+  "group2": {
+   "beats": 41515,
+   "found": 37117,
+   "missed": 4398,
+   "false": 3282,
+   "sensitivity": 89.41,
+   "positive_predictive_value": 91.88
+  },
+  "paced_patients": {
+   "beats": 7307,
+   "found": 7240,
+   "missed": 67,
+   "false": 2319,
+   "sensitivity": 99.08,
+   "positive_predictive_value": 75.74
+  },
+  "per_patient": {
+   "100": {
+    "beats": 1902,
+    "found": 1901,
+    "missed": 1,
+    "false": 1,
+    "sensitivity": 99.95,
+    "positive_predictive_value": 99.95
+   },
+   "103": {
+    "beats": 1729,
+    "found": 1722,
+    "missed": 7,
+    "false": 21,
+    "sensitivity": 99.6,
+    "positive_predictive_value": 98.8
+   },
+   "105": {
+    "beats": 2155,
+    "found": 2059,
+    "missed": 96,
+    "false": 145,
+    "sensitivity": 95.55,
+    "positive_predictive_value": 93.42
+   },
+   "111": {
+    "beats": 1776,
+    "found": 1451,
+    "missed": 325,
+    "false": 122,
+    "sensitivity": 81.7,
+    "positive_predictive_value": 92.24
+   },
+   "113": {
+    "beats": 1506,
+    "found": 1502,
+    "missed": 4,
+    "false": 1430,
+    "sensitivity": 99.73,
+    "positive_predictive_value": 51.23
+   },
+   "117": {
+    "beats": 1284,
+    "found": 9,
+    "missed": 1275,
+    "false": 3,
+    "sensitivity": 0.7,
+    "positive_predictive_value": 75.0
+   },
+   "121": {
+    "beats": 1560,
+    "found": 72,
+    "missed": 1488,
+    "false": 10,
+    "sensitivity": 4.62,
+    "positive_predictive_value": 87.8
+   },
+   "123": {
+    "beats": 1269,
+    "found": 1269,
+    "missed": 0,
+    "false": 0,
+    "sensitivity": 100.0,
+    "positive_predictive_value": 100.0
+   },
+   "200": {
+    "beats": 2168,
+    "found": 1980,
+    "missed": 188,
+    "false": 198,
+    "sensitivity": 91.33,
+    "positive_predictive_value": 90.91
+   },
+   "202": {
+    "beats": 1871,
+    "found": 1845,
+    "missed": 26,
+    "false": 43,
+    "sensitivity": 98.61,
+    "positive_predictive_value": 97.72
+   },
+   "210": {
+    "beats": 2204,
+    "found": 2025,
+    "missed": 179,
+    "false": 30,
+    "sensitivity": 91.88,
+    "positive_predictive_value": 98.54
+   },
+   "212": {
+    "beats": 2285,
+    "found": 2272,
+    "missed": 13,
+    "false": 168,
+    "sensitivity": 99.43,
+    "positive_predictive_value": 93.11
+   },
+   "213": {
+    "beats": 2700,
+    "found": 2620,
+    "missed": 80,
+    "false": 534,
+    "sensitivity": 97.04,
+    "positive_predictive_value": 83.07
+   },
+   "214": {
+    "beats": 1879,
+    "found": 1873,
+    "missed": 6,
+    "false": 45,
+    "sensitivity": 99.68,
+    "positive_predictive_value": 97.65
+   },
+   "219": {
+    "beats": 1773,
+    "found": 1742,
+    "missed": 31,
+    "false": 64,
+    "sensitivity": 98.25,
+    "positive_predictive_value": 96.46
+   },
+   "221": {
+    "beats": 2020,
+    "found": 2010,
+    "missed": 10,
+    "false": 10,
+    "sensitivity": 99.5,
+    "positive_predictive_value": 99.5
+   },
+   "222": {
+    "beats": 2116,
+    "found": 1760,
+    "missed": 356,
+    "false": 3,
+    "sensitivity": 83.18,
+    "positive_predictive_value": 99.83
+   },
+   "228": {
+    "beats": 1703,
+    "found": 1584,
+    "missed": 119,
+    "false": 105,
+    "sensitivity": 93.01,
+    "positive_predictive_value": 93.78
+   },
+   "231": {
+    "beats": 1278,
+    "found": 1277,
+    "missed": 1,
+    "false": 243,
+    "sensitivity": 99.92,
+    "positive_predictive_value": 84.01
+   },
+   "232": {
+    "beats": 1485,
+    "found": 1391,
+    "missed": 94,
+    "false": 19,
+    "sensitivity": 93.67,
+    "positive_predictive_value": 98.65
+   },
+   "233": {
+    "beats": 2561,
+    "found": 2486,
+    "missed": 75,
+    "false": 69,
+    "sensitivity": 97.07,
+    "positive_predictive_value": 97.3
+   },
+   "234": {
+    "beats": 2291,
+    "found": 2267,
+    "missed": 24,
+    "false": 19,
+    "sensitivity": 98.95,
+    "positive_predictive_value": 99.17
+   }
+  }
+ },
+ "adaptive": {
+  "settings": [
+   "adaptive",
+   100,
+   60,
+   20,
+   500
+  ],
+  "group1": {
+   "beats": 42463,
+   "found": 42273,
+   "missed": 190,
+   "false": 97,
+   "sensitivity": 99.55,
+   "positive_predictive_value": 99.77
+  },
+  "group2": {
+   "beats": 41515,
+   "found": 41454,
+   "missed": 61,
+   "false": 187,
+   "sensitivity": 99.85,
+   "positive_predictive_value": 99.55
+  },
+  "paced_patients": {
+   "beats": 7307,
+   "found": 7301,
+   "missed": 6,
+   "false": 36,
+   "sensitivity": 99.92,
+   "positive_predictive_value": 99.51
+  },
+  "per_patient": {
+   "100": {
+    "beats": 1902,
+    "found": 1902,
+    "missed": 0,
+    "false": 0,
+    "sensitivity": 100.0,
+    "positive_predictive_value": 100.0
+   },
+   "103": {
+    "beats": 1729,
+    "found": 1729,
+    "missed": 0,
+    "false": 0,
+    "sensitivity": 100.0,
+    "positive_predictive_value": 100.0
+   },
+   "105": {
+    "beats": 2155,
+    "found": 2134,
+    "missed": 21,
+    "false": 120,
+    "sensitivity": 99.03,
+    "positive_predictive_value": 94.68
+   },
+   "111": {
+    "beats": 1776,
+    "found": 1775,
+    "missed": 1,
+    "false": 0,
+    "sensitivity": 99.94,
+    "positive_predictive_value": 100.0
+   },
+   "113": {
+    "beats": 1506,
+    "found": 1506,
+    "missed": 0,
+    "false": 0,
+    "sensitivity": 100.0,
+    "positive_predictive_value": 100.0
+   },
+   "117": {
+    "beats": 1284,
+    "found": 1284,
+    "missed": 0,
+    "false": 1,
+    "sensitivity": 100.0,
+    "positive_predictive_value": 99.92
+   },
+   "121": {
+    "beats": 1560,
+    "found": 1558,
+    "missed": 2,
+    "false": 1,
+    "sensitivity": 99.87,
+    "positive_predictive_value": 99.94
+   },
+   "123": {
+    "beats": 1269,
+    "found": 1269,
+    "missed": 0,
+    "false": 1,
+    "sensitivity": 100.0,
+    "positive_predictive_value": 99.92
+   },
+   "200": {
+    "beats": 2168,
+    "found": 2161,
+    "missed": 7,
+    "false": 16,
+    "sensitivity": 99.68,
+    "positive_predictive_value": 99.27
+   },
+   "202": {
+    "beats": 1871,
+    "found": 1867,
+    "missed": 4,
+    "false": 1,
+    "sensitivity": 99.79,
+    "positive_predictive_value": 99.95
+   },
+   "210": {
+    "beats": 2204,
+    "found": 2193,
+    "missed": 11,
+    "false": 3,
+    "sensitivity": 99.5,
+    "positive_predictive_value": 99.86
+   },
+   "212": {
+    "beats": 2285,
+    "found": 2285,
+    "missed": 0,
+    "false": 0,
+    "sensitivity": 100.0,
+    "positive_predictive_value": 100.0
+   },
+   "213": {
+    "beats": 2700,
+    "found": 2699,
+    "missed": 1,
+    "false": 0,
+    "sensitivity": 99.96,
+    "positive_predictive_value": 100.0
+   },
+   "214": {
+    "beats": 1879,
+    "found": 1879,
+    "missed": 0,
+    "false": 0,
+    "sensitivity": 100.0,
+    "positive_predictive_value": 100.0
+   },
+   "219": {
+    "beats": 1773,
+    "found": 1773,
+    "missed": 0,
+    "false": 0,
+    "sensitivity": 100.0,
+    "positive_predictive_value": 100.0
+   },
+   "221": {
+    "beats": 2020,
+    "found": 2017,
+    "missed": 3,
+    "false": 0,
+    "sensitivity": 99.85,
+    "positive_predictive_value": 100.0
+   },
+   "222": {
+    "beats": 2116,
+    "found": 2115,
+    "missed": 1,
+    "false": 1,
+    "sensitivity": 99.95,
+    "positive_predictive_value": 99.95
+   },
+   "228": {
+    "beats": 1703,
+    "found": 1696,
+    "missed": 7,
+    "false": 40,
+    "sensitivity": 99.59,
+    "positive_predictive_value": 97.7
+   },
+   "231": {
+    "beats": 1278,
+    "found": 1278,
+    "missed": 0,
+    "false": 0,
+    "sensitivity": 100.0,
+    "positive_predictive_value": 100.0
+   },
+   "232": {
+    "beats": 1485,
+    "found": 1484,
+    "missed": 1,
+    "false": 2,
+    "sensitivity": 99.93,
+    "positive_predictive_value": 99.87
+   },
+   "233": {
+    "beats": 2561,
+    "found": 2560,
+    "missed": 1,
+    "false": 1,
+    "sensitivity": 99.96,
+    "positive_predictive_value": 99.96
+   },
+   "234": {
+    "beats": 2291,
+    "found": 2290,
+    "missed": 1,
+    "false": 0,
+    "sensitivity": 99.96,
+    "positive_predictive_value": 100.0
+   }
+  }
+ }
+}
